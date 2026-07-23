@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Day 10 | Web Development Internship</title>
+  <meta name="description" content="Premium contact page with validated form, social links, map and contact info — Day 10 internship deliverable." />
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================= -->
+  <!-- LOADING SCREEN                -->
+  <!-- ============================= -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">
+      <span>&lt;</span>Dev<span class="loader-accent">/&gt;</span>
+    </div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <!-- ============================= -->
+  <!-- CUSTOM CURSOR (desktop only)  -->
+  <!-- ============================= -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ============================= -->
+  <!-- BACKGROUND DECORATION LAYERS  -->
+  <!-- ============================= -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- ============================= -->
+  <!-- NAVIGATION                    -->
+  <!-- ============================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>Dev<span class="logo-accent">.Intern</span><span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#info" class="nav-link">Details</a>
+        <a href="#socials" class="nav-link">Socials</a>
+        <a href="#map" class="nav-link">Location</a>
+      </nav>
+
+      <div class="nav-badge">
+        <span class="pulse-dot"></span>
+        Day 10 / Internship
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================ -->
+    <!-- HERO / CONTACT INTRO                                          -->
+    <!-- ============================================================ -->
+    <section class="section hero-section">
+      <div class="container hero-inner">
+        <span class="eyebrow reveal-up"><i class="fa-solid fa-paper-plane"></i> Let's Connect</span>
+        <h1 class="hero-title reveal-up">
+          Get In <span class="text-gradient">Touch</span> With Me
+        </h1>
+        <p class="hero-typing reveal-up">
+          I'm a <span class="typing-text" id="typingText"></span><span class="typing-cursor">|</span>
+        </p>
+        <p class="hero-intro reveal-up">
+          Have a project in mind or want to work together? Feel free to contact me.
+          I'll get back to you as soon as possible.
+        </p>
+        <a href="#contact" class="scroll-cue reveal-up" aria-label="Scroll to contact form">
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- CONTACT FORM + INFO                                           -->
+    <!-- ============================================================ -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+
+        <div class="section-heading reveal-up">
+          <span class="eyebrow"><i class="fa-solid fa-envelope-open-text"></i> Send a Message</span>
+          <h2 class="section-title">Contact <span class="text-gradient">Form</span></h2>
+          <p class="section-subtitle">Fill out the form below and I'll respond within one business day.</p>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- FORM CARD -->
+          <div class="form-card glass-card reveal-up">
+            <form id="contactForm" class="contact-form" novalidate>
+
+              <!-- Full Name -->
+              <div class="input-group">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="fullName" name="fullName" class="form-input" placeholder=" " autocomplete="name" />
+                <label for="fullName" class="form-label">Full Name</label>
+                <span class="error-msg" id="fullNameError"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="input-group">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="email" name="email" class="form-input" placeholder=" " autocomplete="email" />
+                <label for="email" class="form-label">Email Address</label>
+                <span class="error-msg" id="emailError"></span>
+              </div>
+
+              <!-- Phone -->
+              <div class="input-group">
+                <i class="fa-solid fa-phone input-icon"></i>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder=" " autocomplete="tel" />
+                <label for="phone" class="form-label">Phone Number</label>
+                <span class="error-msg" id="phoneError"></span>
+              </div>
+
+              <!-- Subject -->
+              <div class="input-group">
+                <i class="fa-solid fa-tag input-icon"></i>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder=" " autocomplete="off" />
+                <label for="subject" class="form-label">Subject</label>
+                <span class="error-msg" id="subjectError"></span>
+              </div>
+
+              <!-- Message -->
+              <div class="input-group input-group-textarea">
+                <i class="fa-solid fa-message input-icon input-icon-top"></i>
+                <textarea id="message" name="message" class="form-input form-textarea" placeholder=" " rows="5"></textarea>
+                <label for="message" class="form-label">Your Message</label>
+                <span class="error-msg" id="messageError"></span>
+                <span class="char-count" id="charCount">0 / 20 min characters</span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-send ripple-btn" id="sendBtn">
+                <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Send Message</span>
+                <span class="btn-loader"></span>
+              </button>
+
+            </form>
+          </div>
+
+          <!-- INFO + SOCIALS COLUMN -->
+          <div class="side-column">
+
+            <!-- Contact Info Cards -->
+            <div class="info-cards" id="info">
+              <div class="info-card glass-card reveal-up">
+                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <span class="info-label">Email</span>
+                  <span class="info-value">syedsufyanahmed771@gmail.com</span>
+                </div>
+              </div>
+
+              <div class="info-card glass-card reveal-up">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <span class="info-label">Phone</span>
+                  <span class="info-value">+923148313320</span>
+                </div>
+              </div>
+
+              <div class="info-card glass-card reveal-up">
+                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <span class="info-label">Location</span>
+                  <span class="info-value">Karachi, Pakistan</span>
+                </div>
+              </div>
+
+              <div class="info-card glass-card reveal-up">
+                <div class="info-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                <div>
+                  <span class="info-label">Availability</span>
+                  <span class="info-value">Open to new opportunities</span>
+                </div>
+              </div>
+
+              <div class="info-card glass-card reveal-up">
+                <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                  <span class="info-label">Response Time</span>
+                  <span class="info-value">Within 24 hours</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- SOCIAL LINKS                                                  -->
+    <!-- ============================================================ -->
+    <section class="section socials-section" id="socials">
+      <div class="container">
+
+        <div class="section-heading reveal-up">
+          <span class="eyebrow"><i class="fa-solid fa-share-nodes"></i> Find Me Online</span>
+          <h2 class="section-title">Social <span class="text-gradient">Links</span></h2>
+          <p class="section-subtitle">Connect with me across platforms — always happy to chat.</p>
+        </div>
+
+        <div class="socials-grid">
+          <a href="https://github.com/SyedSufyanAhmed3" target="_blank" rel="noopener" class="social-card reveal-up" style="--s-accent:#a371f7;">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/syed-sufyan-ahmed-a04863402/" target="_blank" rel="noopener" class="social-card reveal-up" style="--s-accent:#4fa3ff;">
+            <i class="fa-brands fa-linkedin-in"></i>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://www.facebook.com/syed.sufyan.ahmed.2025" target="_blank" rel="noopener" class="social-card reveal-up" style="--s-accent:#5b8def;">
+            <i class="fa-brands fa-facebook-f"></i>
+            <span>Facebook</span>
+          </a>
+          <a href="https://www.instagram.com/syed_fusion_/?hl=en" target="_blank" rel="noopener" class="social-card reveal-up" style="--s-accent:#ff7ce5;">
+            <i class="fa-brands fa-instagram"></i>
+            <span>Instagram</span>
+          </a>
+          <a href="https://x.com/sufyan93957" target="_blank" rel="noopener" class="social-card reveal-up" style="--s-accent:#e8e8f0;">
+            <i class="fa-brands fa-x-twitter"></i>
+            <span>Twitter / X</span>
+          </a>
+          <a href="mailto:hello.syedsufyanahmed771@gmail.com" class="social-card reveal-up" style="--s-accent:#ff6b6b;">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email</span>
+          </a>
+          <a href="tel:+923148313320" class="social-card reveal-up" style="--s-accent:#3ddc97;">
+            <i class="fa-solid fa-phone"></i>
+            <span>Phone</span>
+          </a>
+          <a href="#map" class="social-card reveal-up" style="--s-accent:#f7d038;">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Location</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- GOOGLE MAP                                                    -->
+    <!-- ============================================================ -->
+    <section class="section map-section" id="map">
+      <div class="container">
+
+        <div class="section-heading reveal-up">
+          <span class="eyebrow"><i class="fa-solid fa-map-location-dot"></i> Find Me Here</span>
+          <h2 class="section-title">My <span class="text-gradient">Location</span></h2>
+          <p class="section-subtitle">Based in Karachi, Pakistan — open to remote work worldwide.</p>
+        </div>
+
+        <div class="map-card glass-card reveal-up">
+          <iframe
+            title="Placeholder Location Map"
+            src="https://www.google.com/maps?q=Karachi,Pakistan&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Web Development Internship — Day 10 Deliverable. Crafted with care.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <div>
+      <strong>Message sent!</strong>
+      <span>Thanks for reaching out — I'll reply soon.</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
